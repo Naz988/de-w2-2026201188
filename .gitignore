@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.csv
+!cleaning_log.csv
+*.parquet
+*.jsonl
+outlier_threshold.txt
