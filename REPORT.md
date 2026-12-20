@@ -1,4 +1,4 @@
-# Həftə 2 Hesabatı (ID: 2026201188)
+﻿# Həftə 2 Hesabatı (ID: 2026201188)
 
 ## Sətir sayları
 - orders: başlanğıc **61 529** → son **60 448** (cəmi atılan 1 081)
@@ -27,7 +27,7 @@ Outlier-ləri **sildim**. Səbəb: təxminən x500 böyükdür (max 173 575, med
 - 4(c) Ən çox gəlir: **Lənkəran, oktyabr (10)** = 32 717.38; ən çox gəlirli ay: oktyabr (118 138.68); ən çox gəlirli şəhər: Lənkəran (345 908.05)
 
 ## pandas və Polars
-Nəticələr eynidir (48 qrup, `math.isclose`). Müddət (3 ölçmənin ortası, CSV-dən başlayaraq): Polars lazy **POLARS_S s**, pandas **PANDAS_S s**. Fərq: Polars lazy plan sütunları və filtrləri optimallaşdırır (explain çıxışı `polars_explain.txt`-dədir: yalnız lazım olan sütunlar oxunur, filter join-dən əvvəl icra edilir).
+Nəticələr eynidir (48 qrup, `math.isclose`). Müddət (3 ölçmənin ortası, CSV-dən başlayaraq): Polars lazy **0.042 s**, pandas **0.151 s**. Fərq: Polars lazy plan sütunları və filtrləri optimallaşdırır (explain çıxışı `polars_explain.txt`-dədir: müştəri faylından yalnız 2/4 sütun oxunur (PROJECT 2/4 COLUMNS), filter join-dən əvvəl icra edilir).
 
 ## Məsləhətlərdən öyrəndiklərim
 - `df.sample(8, random_state=1)` ilə təsadüfi sətirlərə baxmaq head()-dən çox problem göstərdi.
@@ -35,3 +35,12 @@ Nəticələr eynidir (48 qrup, `math.isclose`). Müddət (3 ölçmənin ortası,
 
 ## Dublikat müştəri sualı
 Müştəri cədvəlində dublikat olsa, merge zamanı sifarişlər təkrarlanar və gəlir şişər; `validate="m:1"` bunu xəta ilə tutdu.
+
+
+
+Sürət fərqi: Polars lazy təxminən 3,6 dəfə sürətlidir (0.151 / 0.042).
+
+## İlk baxışda 3 şübhəli məqam
+1. amount sütununda 168 boş/N/A dəyər və 324 mənfi məbləğ var.
+2. Şəhər adı 11 fərqli yazılışdadır (Bakı, BAKU, baki, Gence, GANJA…).
+3. 341 sifariş və 25 müştəri sətri tam dublikatdır; 847 sifarişin müştərisi cədvəldə yoxdur.
