@@ -1,0 +1,13 @@
+ölçü,addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+tamlıq,customers: boş email (saxlandı),2213,2213,108,"email boşdur; uydurma doldurmadım, NULL saxladım"
+unikallıq,customers: tam dublikat silindi,2213,2188,25,tam eyni sətirlər təkrarlanıb
+unikallıq,customers: customer_id təkrarı silindi,2188,2188,0,merge validate m:1 üçün unikal açar lazımdır
+ardıcıllıq,customers: şəhər adları standartlaşdı,2188,2188,1358,11 fərqli yazılış -> 4 standart şəhər
+ardıcıllıq,customers: telefon formatı +994XXXXXXXXX,2188,2188,2188,3 fərqli telefon formatı vahid formata gətirildi
+unikallıq,orders: tam dublikat silindi,61529,61188,341,tam eyni sifariş sətri iki dəfə yazılıb
+unikallıq,orders: order_id təkrarı,61188,61188,0,order_id unikal olmalıdır
+tamlıq/düzgünlük,orders: amount 'N/A' (ədəd deyil) silindi,61188,61021,167,məbləğ naməlumdur; median ilə doldurmaq gəliri uydurardı
+düzgünlük,orders: mənfi/sıfır məbləğ silindi,61021,60698,323,sifariş məbləği mənfi ola bilməz
+vaxtında olma,orders: gələcək tarix (2027) silindi,60698,60574,124,"tarix 2026-12-31-dən sonradır, mümkün deyil"
+ardıcıllıq,orders: status kiçik hərfə salındı,60574,60574,15058,Completed/completed eyni status sayılır
+dəqiqlik,orders: outlier (təxminən x500 səhv) silindi,60574,60448,126,"amount > 1440.28; median-dan yüzlərlə dəfə böyük, daxiletmə səhvi kimi görünür"
